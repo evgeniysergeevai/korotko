@@ -1,0 +1,183 @@
+* { box-sizing:border-box }
+:root { --ink:#1d1929; --muted:#655f75; --violet:#5013a4; --paper:#f3efff; --line:#e4dfec; --marker:#e8fa89 }
+body { margin:0; color:var(--ink); background:#fdfcff; font:500 16px/1.6 "Manrope Variable",Arial,sans-serif }
+::selection { color:#291151; background:#ddd0fc }
+h1,h2,p { margin:0 }
+h1,h2,strong,.brand { font-weight:800 }
+h1 { font-size:clamp(34px,4.2vw,56px); letter-spacing:-.04em; line-height:1.16; text-wrap:balance }
+h2 { font-size:clamp(21px,1.8vw,26px); line-height:1.28; letter-spacing:-.03em }
+.wrap { width:min(1220px,91%); margin:auto }
+header { background:white; border-bottom:1px solid var(--line) }
+header .wrap, .bar, nav, .brand, button, .titlebar, .filebar, .submitrow, .note, .hint, .exports, .tools, .meta, .meta span, .tabs, .dialogActions { display:flex; align-items:center }
+header .wrap,.bar,.filebar,.submitrow { justify-content:space-between; gap:12px }
+header .wrap { height:80px }
+.brand { font-size:27px; letter-spacing:-.04em; gap:8px }
+.brand svg { color:var(--violet); width:39px; height:32px }
+button,textarea,input { font:inherit; color:inherit }
+button { min-height:40px; cursor:pointer; padding:0 12px; border:none; background:none; color:var(--violet); font-size:14px; font-weight:750; border-radius:9px; gap:8px; justify-content:center; transition:background .15s,color .15s }
+button:disabled { cursor:wait; opacity:.7 }
+button:hover:not(:disabled) { background:#ebe4fb }
+button:focus-visible,textarea:focus-visible,input:focus-visible { outline:3px solid #8953df; outline-offset:2px }
+button svg,.note svg,.hint svg,.meta svg { flex:none; width:18px; height:18px; stroke-width:1.9 }
+.primary { background:var(--violet); color:white; padding:0 20px; min-height:46px; gap:10px; white-space:nowrap; font-size:15px }
+.primary:hover:not(:disabled) { background:#38106e }
+nav { gap:16px }
+nav > button:first-child { color:#383040 }
+.compose { width:min(860px,91%); margin:clamp(32px,7vh,84px) auto 40px }
+.compose h1 { font-size:clamp(40px,5vw,62px); text-align:center }
+.intro { text-align:center; margin:15px auto 30px; text-wrap:balance; max-width:620px; font-size:18px; color:var(--muted) }
+@media(min-width:781px) and (max-height:820px) {
+  .compose { margin-top:30px }
+  .compose h1 { font-size:48px }
+  .compose .intro { margin:10px auto 20px }
+  .compose .preview { margin:12px auto }
+}
+.compose form { background:#fff; border-radius:18px; box-shadow:0 16px 70px #46238412,0 3px 12px #44206d0c; padding:22px 30px 26px }
+.compose label { font-size:20px; font-weight:800; letter-spacing:-.025em }
+.compose .bar button { margin-right:-9px }
+textarea, input:not([hidden]) { display:block; width:100%; padding:12px; border:1px solid #cec7dd; border-radius:8px; resize:vertical; caret-color:var(--violet); background:white }
+textarea::placeholder, input::placeholder { color:#766f84; opacity:1 }
+#source { margin-top:10px; line-height:1.7; min-height:145px; height:clamp(170px,23vh,320px); padding:15px 17px; font-size:17px }
+.filebar { margin:7px 0 15px; color:var(--muted); font-size:13px }
+.filebar button { margin-left:-10px }
+small { color:var(--muted); font-size:12px; font-weight:550 }
+#count { font-variant-numeric:tabular-nums }
+.submitrow { padding-top:21px; border-top:1px solid var(--line) }
+.quota { margin:0 0 14px; color:var(--violet); font-size:14px; font-weight:700 }
+.quota + .submitrow button:disabled:not(:has(.spin)) { cursor:not-allowed }
+.note,.hint { font-size:13px; color:var(--muted); gap:9px }
+.note { max-width:386px }
+.submitrow .primary { min-height:52px; padding:0 25px; font-size:16px }
+.preview { margin:19px auto; gap:12px }
+.tag,.preview span { display:inline-block; background:var(--paper); color:var(--violet); border-radius:7px; padding:3px 8px; font-size:12px; font-weight:750 }
+#error,.over,.delete { color:#a51a37 }
+#error { margin-bottom:12px; font-size:15px }
+.spin { animation:spin .85s linear infinite }
+@keyframes spin { to { transform:rotate(360deg) } }
+.review { padding:23px 0 60px; overflow-wrap:anywhere }
+.titlebar { gap:14px; margin:0 0 8px -10px }
+.titlebar button { color:var(--muted) }
+.review h1 { margin-bottom:34px }
+.grid { position:relative; display:grid; grid-template-columns:1fr 1.08fr; gap:6%; align-items:start }
+.source { padding:30px 0; min-width:0; position:sticky; top:0 }
+.lines { margin-top:20px; position:relative; max-height:calc(100dvh - 135px); overflow:auto; scrollbar-color:#cfc4e4 transparent; scrollbar-width:thin }
+.passage { display:flex; align-items:baseline; gap:20px; padding:12px 12px 12px 0; font-size:clamp(17px,1.46vw,21px); line-height:1.7; white-space:pre-wrap }
+.passage > span { flex:none; font-size:14px; font-weight:700; color:#766d86; font-variant-numeric:tabular-nums }
+.passage.active > span { color:var(--violet) }
+mark { color:inherit; padding:2px 3px; margin:0 -3px; background:var(--marker); border-radius:3px; box-decoration-break:clone; -webkit-box-decoration-break:clone }
+.output { min-width:0; background:var(--paper); border-radius:16px; padding:26px 30px 18px }
+.output .bar > button { margin-right:-8px }
+.summary { font-size:18px; margin-top:12px; line-height:1.65; white-space:pre-line }
+.tasksHeading { margin:28px 0 15px }
+.tabs { padding:3px; background:#e6def8; border-radius:10px }
+.tabs button { min-height:33px; border-radius:7px; font-size:13px; font-weight:700; color:#564968 }
+.tabs button[aria-pressed=true] { background:white; color:var(--violet) }
+.groupHead { margin:13px 0 6px }
+.task { display:grid; grid-template-columns:1fr auto; align-items:center; border-radius:11px; background:white; margin-bottom:11px; transition:background .2s }
+.task.active { background:var(--marker) }
+.taskMain { min-width:0; flex-direction:column; align-items:flex-start; text-align:left; font-size:17px; line-height:1.45; color:var(--ink); padding:16px 16px; overflow-wrap:anywhere }
+.taskMain:hover:not(:disabled) { background:transparent; color:var(--violet) }
+.meta { flex-wrap:wrap; gap:7px 18px; font-size:14px; font-weight:600 }
+.meta span { gap:7px; min-width:0 }
+.meta b { flex:none; display:grid; place-items:center; width:26px; height:26px; background:#e7dcff; color:#412283; border-radius:50% }
+.meta svg { width:16px }
+.tools { margin-right:8px }
+.tools button { min-width:36px; padding:0; color:#605175 }
+.tools button:first-child { color:var(--violet) }
+.tools button:first-child svg,.hint svg { fill:currentColor }
+.tools button:hover:not(:disabled) { background:#e8dfff }
+.task.active .tools button:first-child { background:#ffffffb8 }
+.hint { margin:12px 0 19px }
+.hint svg { width:16px; color:var(--violet) }
+.add { margin-left:-9px }
+.exports { margin-top:12px; padding-top:13px; border-top:1px solid #dbd3eb; justify-content:flex-end; gap:6px }
+.exports button:last-child { margin-right:-8px }
+.connector { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; color:var(--violet) }
+.citation,.reveal { display:none }
+.unmatched,.citation { margin:0 16px 15px; grid-column:1/-1; font-size:14px; color:#514558 }
+.toast { position:fixed; bottom:26px; left:50%; transform:translateX(-50%); background:var(--ink); color:#fff; border-radius:11px; padding:12px 22px; width:max-content; max-width:92vw; font-size:14px }
+dialog { width:min(500px,92vw); max-height:90dvh; border:none; border-radius:16px; color:inherit; padding:24px 28px 30px }
+dialog::backdrop { background:#1d123266 }
+dialog p,dialog label { display:block; margin-top:17px }
+dialog label { font-size:14px; font-weight:700 }
+dialog :is(textarea,input) { margin-top:6px; font-size:16px; font-weight:500 }
+.dialogActions { margin-top:21px; gap:8px; justify-content:flex-end }
+.delete { margin-right:auto }
+@media(prefers-reduced-motion:reduce) { * { animation:none!important; transition:none!important } }
+@media(max-width:1050px) {
+  .grid { gap:4%; grid-template-columns:.94fr 1.06fr }
+  .output { padding:20px }
+  .task { grid-template-columns:100% }
+  .tools { margin:0 10px 7px; justify-content:flex-end }
+  .taskMain { padding:13px 15px 3px }
+  .passage { gap:12px }
+}
+@media(max-width:780px) {
+  .wrap { width:92% }
+  header .wrap { height:66px }
+  .brand { font-size:21px; gap:5px }
+  .brand svg { width:29px; height:26px }
+  .wide,.connector,.source h2,.source:not(.expanded) .lines { display:none }
+  .grid { display:block }
+  .source { position:static; padding:0 0 15px }
+  .reveal { display:flex; background:var(--paper); width:100% }
+  .lines { max-height:40vh; margin-top:10px }
+  .review { padding:15px 0 34px }
+  .review h1 { margin-bottom:18px }
+  .citation { display:block }
+  .titlebar { gap:3px; flex-wrap:wrap }
+  .output { padding:17px }
+  .summary { font-size:16px }
+  .tools button { min-width:44px; min-height:44px }
+  .tabs button { min-height:38px; padding:0 10px }
+  .tasksHeading { flex-wrap:wrap; margin-top:22px }
+  nav { gap:4px }
+  nav button,nav .primary { padding:0 10px; font-size:13px; min-height:42px; gap:5px }
+  .compose { margin-top:34px }
+  .compose form { padding:15px 18px 20px }
+  .intro { font-size:16px; margin-bottom:22px }
+  .intro br { display:none }
+  .compose label { font-size:17px }
+  .submitrow { flex-direction:column-reverse; gap:12px; padding-top:16px }
+  .submitrow .primary { width:100% }
+  .note { max-width:none }
+  .filebar small { display:none }
+  .exports { justify-content:space-between; gap:2px }
+  .exports button { padding:0 4px; font-size:13px }
+  .exports button:last-child { margin:0 }
+  dialog { padding:18px }
+}
+@media(max-width:430px) {
+  .compose h1 { font-size:34px }
+  .compose .bar button { padding:0 4px; font-size:13px; gap:4px; margin:0 }
+  .tag { font-size:11px }
+  #source { font-size:16px; padding:10px }
+  .preview { font-size:13px; gap:7px }
+  .filebar { font-size:12px; gap:2px }
+  .filebar button { font-size:13px; padding:0 6px; margin-left:-5px }
+  .taskMain { font-size:16px }
+  .tabs button { padding:0 8px }
+}
+@media(max-width:365px) {
+  .brand { font-size:19px }
+  nav .primary svg,.compose .bar button svg, .exports svg { display:none }
+  .compose label { font-size:15px }
+  .compose .bar { gap:4px }
+  .dialogActions { gap:1px }
+  .dialogActions button { padding:0 10px }
+}
+@page { size:A4; margin:19mm }
+@media print {
+  header,.titlebar,.toast,.source,.connector,.hint,.tools,.exports,.add,.tabs,.bar button,.citation,.unmatched,.meta b,dialog { display:none!important }
+  body { background:white; color:#16121e }
+  .review { width:100%; padding:0 }
+  .review h1 { font-size:28pt; margin:0 0 20pt; padding-bottom:14pt; border-bottom:2pt solid #5013a4 }
+  .output,.task,.task.active { background:transparent; padding:0 }
+  .output h2 { font-size:16pt; color:#5013a4 }
+  .grid,.group,.task,.taskMain { display:block }
+  .task { break-inside:avoid; margin:0; border-top:1px solid #d5ccdf }
+  .bar { break-after:avoid }
+  .taskMain { width:100%; padding:10pt 0; color:#16121e }
+  .taskMain strong,.summary,.groupHead { font-size:12pt }
+  .meta { margin-top:4pt; font-size:10pt }
+}
